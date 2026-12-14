@@ -65,7 +65,7 @@ panic.unstyled.code: code ""
 END_TESTER
 
 cat << END_TEST > "exercises/practice/${slug}/tests/test-${slug}.art"
-import.version:4.0.0 {unitt}! 
+import.version:4.0.0 {unitt}!
 import {src/${slug}}!
 
 $(curl --silent "https://raw.githubusercontent.com/exercism/problem-specifications/main/exercises/${slug}/canonical-data.json")

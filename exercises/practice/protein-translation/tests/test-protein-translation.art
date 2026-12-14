@@ -1,4 +1,4 @@
-import.version:4.0.0 {unitt}! 
+import.version:4.0.0 {unitt}!
 import {src/protein-translation}!
 
 describe "Protein Translation" [
