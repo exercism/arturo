@@ -1,13 +1,7 @@
 # Installation
 
-Please use the `full` binary for your platform from [the official releases page][official-releases].
-At the moment, the track targets the Arturo 0.10.0 Arizona Bark release.
-
-~~~~exercism/caution
-Homebrew is a popular third-party method of installing software on macOS and Linux platforms.
-However, its recipe for Arturo targets the `mini` build which is incompatible with this track.
-~~~~
-
+The track currently requires Arturo 0.11.0 "Flat Rock".
+Download either the **Arturo** or **Arturo + UI** release from [the official downloads page][official-releases].
 For further assistance installing Arturo, please consult the [official Arturo Discord][discord].
 
 ## Running Arturo code
