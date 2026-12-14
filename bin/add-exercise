@@ -54,7 +54,7 @@ suffix = ".art"
 END_UNITT_TOML
 
 cat << END_TESTER > "exercises/practice/${slug}/tester.art"
-execute ~{|sys\binary| -p install unitt 3.0.0}
+execute ~{|sys\binary| -p install unitt 4.0.0}
 exe: switch 'windows = sys\os 
     -> "unitt.bat" 
     -> "unitt"
@@ -65,7 +65,7 @@ panic.unstyled.code: code ""
 END_TESTER
 
 cat << END_TEST > "exercises/practice/${slug}/tests/test-${slug}.art"
-import.version:3.0.0 {unitt}! 
+import.version:4.0.0 {unitt}! 
 import {src/${slug}}!
 
 $(curl --silent "https://raw.githubusercontent.com/exercism/problem-specifications/main/exercises/${slug}/canonical-data.json")

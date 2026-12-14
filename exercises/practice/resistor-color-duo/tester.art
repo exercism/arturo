@@ -1,4 +1,4 @@
-execute ~{|sys\binary| -p install unitt 3.0.0}
+execute ~{|sys\binary| -p install unitt 4.0.0}
 exe: switch 'windows = sys\os 
     -> "unitt.bat" 
     -> "unitt"

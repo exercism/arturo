@@ -21,7 +21,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install Unitt testing framework
-        run: arturo -p install unitt 3.0.0
+        run: arturo -p install unitt 4.0.0
 
       - name: Verify all exercises
         run: bin/verify-exercises
