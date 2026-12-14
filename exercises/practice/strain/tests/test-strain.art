@@ -1,5 +1,5 @@
 import.version:3.0.0 {unitt}! 
-import {src/strain}!
+import.force {src/strain}!
 
 describe "Strain" [
     describe "Strain - Keep" [
