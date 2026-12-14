@@ -1,5 +1,5 @@
-import.version:3.0.0 {unitt}! 
-import {src/atbash-cipher}!
+import.version:4.0.0 {unitt}!
+import.force {src/atbash-cipher}!
 
 describe "Atbash Cipher" [
   describe "Atbash Cipher - Encode" [
