@@ -1,5 +1,6 @@
-import.version:3.0.0 {unitt}! 
-import {src/strain}!
+import.version:4.0.0 {unitt}!
+; Keep the builtin discard available to Unitt.
+import.as: #[discardItems: 'discard] {src/strain}!
 
 describe "Strain" [
     describe "Strain - Keep" [
@@ -58,25 +59,25 @@ describe "Strain" [
     describe "Strain - Discard" [
         it.skip "discard on empty list returns empty list" [
             predicate: $[x] -> true
-            expects.be:'equal? @[[] discard [] 'predicate]
+            expects.be:'equal? @[[] discardItems [] 'predicate]
         ]
 
         it.skip "discards everything" [
             predicate: $[x] -> true
-            expects.be:'equal? @[[] discard [1 3 5] 'predicate]
+            expects.be:'equal? @[[] discardItems [1 3 5] 'predicate]
         ]
 
         it.skip "discards nothing" [
             predicate: $[x] -> false
-            expects.be:'equal? @[[1 3 5] discard [1 3 5] 'predicate]
+            expects.be:'equal? @[[1 3 5] discardItems [1 3 5] 'predicate]
         ]
 
         it.skip "discards first and last" [
-            expects.be:'equal? @[[2] discard [1 2 3] 'odd?]
+            expects.be:'equal? @[[2] discardItems [1 2 3] 'odd?]
         ]
 
         it.skip "discards neither first nor last" [
-            expects.be:'equal? @[[1 3] discard [1 2 3] 'even?]
+            expects.be:'equal? @[[1 3] discardItems [1 2 3] 'even?]
         ]
 
         it.skip "discards strings" [
@@ -84,7 +85,7 @@ describe "Strain" [
             values: ["apple" "zebra" "banana" "zombies" "cherimoya" "zealot"]
             expects.be:'equal? @[
                 ["apple" "banana" "cherimoya"]
-                discard values 'predicate
+                discardItems values 'predicate
             ]
         ]
 
@@ -101,7 +102,7 @@ describe "Strain" [
                 [[1 2 3]
                  [2 1 2]
                  [2 2 1]]
-                discard values 'predicate
+                discardItems values 'predicate
             ]
         ]
     ]

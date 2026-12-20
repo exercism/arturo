@@ -1,5 +1,5 @@
-import.version:3.0.0 {unitt}! 
-import {src/isogram}!
+import.version:4.0.0 {unitt}!
+import.force {src/isogram}!
 
 describe "Isogram" [
     it "empty string" [

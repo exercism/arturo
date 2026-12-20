@@ -1,9 +1,9 @@
 # Tests
 
-The Arturo track uses the [Unitt 3.0.0 unit-testing package][unitt] for all exercise tests.
+The Arturo track uses the [Unitt 4.0.0 unit-testing package][unitt] for all exercise tests.
 This package provides a testing framework supporting both modern RSpec-inspired syntax and legacy XUnit-inspired syntax.
 Running `arturo tester.art` or `exercism test` from within your local exercise folder should install the package from the Internet on first run.
-Alternatively, you can install Unitt by running `arturo --package install unitt 3.0.0`.
+Alternatively, you can install Unitt by running `arturo --package install unitt 4.0.0`.
 Only the first test will be run and reported back to you.
 Once that test passes, unskip the next one and run the tests again until each test passes.
 For both the RSpec and XUnit setups, that's as simple as removing `.skip` from `it.skip` or `test.skip` respectively.
@@ -40,7 +40,7 @@ Remove the `panic` line and then begin coding your implementation for `isLeap?`.
 ## RSpec Test Structure
 
 ```arturo
-import.version:3.0.0 {unitt}!
+import.version:4.0.0 {unitt}!
 import {src/leap}!
 
 describe "Leap" [
@@ -90,80 +90,46 @@ With XUnit tests, typically variables representing the result and optionally the
 ## Test Output
 
 Whether you're using the RSpec or XUnit API, the test output will be broadly similar.
-The only difference will be what's printed beneath each test name.
-XUnit reports the assertion using the evaluated values so you'd see `false = false`.
-RSpec, however, reports it as `false? false` because we used the `false?` function with `expects`.
+Unitt reports a status for each test and counts tests and assertions separately.
+With our starting `panic` in place, Unitt reports the first test as an error and shows that panic message.
 
-Starting at the beginning, Arturo will report an error if the `panic` from the starting file hasm't been removed and not evaluate any tests.
+```text
+tests/test-leap.art
+  Leap
+    ERROR   a year not divisible by 4 is a common year
+      please implement the isLeap? function
+    SKIP    a year divisible by 4 and not divisible by 100 is a leap year
 
-```
-Uncaught error in tests/test-leap.art:
-#[
-        output: {
-                
-                ══╡ Program Error ╞═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════ <script> ══
-                
-                  Please implement the isLeap? function
-                
-                
-        }
-        code: 1
-]
-
+2 tests       0 passed · 0 failed · 1 error · 1 skipped · 0 pending
+0 assertions  0 passed · 0 failed
 ```
 
-Once the `panic` is replaced, Arturo will report the status for each assertion made within a test.
-Now the first test passes, but the second test is skipped.
+If you replace the `panic` with `false`, the first test will pass but the second test is still skipped for now:
 
-```plaintext
-======== .unitt/tests/test-leap.art ========
+```text
+tests/test-leap.art
+  Leap
+    PASS    a year not divisible by 4 is a common year
+    SKIP    a year divisible by 4 and not divisible by 100 is a leap year
 
-Describe: Leap
-
-    ✅ - assert that a year not divisible by 4 is a common year
-         ✅: false? false
-
-    ⏩ - assert that a year divisible by 4 and not divisible by 100 is a leap year
-         skipped!
-
-
-========== Summary ==========
-
-⏏️   TOTAL: 2 assertions
-✅  PASSED: 1 assertion
-⏩ SKIPPED: 1 assertion
-❌  FAILED: 0 assertion
-
-========== ======= ==========
+2 tests       1 passed · 0 failed · 0 error · 1 skipped · 0 pending
+1 assertions  1 passed · 0 failed
 ```
 
-After the second test is manually unskipped, both tests will be run.
-However, the current isLeap? code implementation only returns `false` so the second test fails its assertion.
+Unskipping the second test will result in a failed test at the moment:
 
-```plaintext
-======== .unitt/tests/test-leap.art ========
+```text
+tests/test-leap.art
+  Leap
+    PASS    a year not divisible by 4 is a common year
+    FAIL    a year divisible by 4 and not divisible by 100 is a leap year
+      true? false
 
-Describe: Leap
-
-    ✅ - assert that a year not divisible by 4 is a common year
-         ✅: false? false
-
-    ❌ - assert that a year divisible by 4 and not divisible by 100 is a leap year
-         ❌: true? false
-
-
-========== Summary ==========
-
-⏏️   TOTAL: 2 assertions
-✅  PASSED: 1 assertion
-⏩ SKIPPED: 0 assertion
-❌  FAILED: 1 assertion
-
-========== ======= ==========
+2 tests       1 passed · 1 failed · 0 error · 0 skipped · 0 pending
+2 assertions  1 passed · 1 failed
 ```
 
-This process will continue as you unskip more tests.
-Once all tests pass, you're finished with the exercise and can submit the solution.
+Once all tests are unskipped and pass, you're finished with the exercise and can submit the solution.
 Please note that the test runner will run all tests whether they're skipped or not localy.
 
 [unitt]: https://unitt.pkgr.art/

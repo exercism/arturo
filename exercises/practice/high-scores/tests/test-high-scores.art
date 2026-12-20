@@ -1,5 +1,5 @@
-import.version:3.0.0 {unitt}! 
-import {src/high-scores}!
+import.version:4.0.0 {unitt}!
+import.force {src/high-scores}!
 
 describe "High Scores" [
     it "List of scores" [

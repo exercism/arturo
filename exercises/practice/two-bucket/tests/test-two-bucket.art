@@ -1,5 +1,5 @@
-import.version:3.0.0 {unitt}! 
-import {src/two-bucket}!
+import.version:4.0.0 {unitt}!
+import.force {src/two-bucket}!
 
 describe "Two Bucket" [
     it "Measure using bucket one of size 3 and bucket two of size 5 - start with bucket one" [

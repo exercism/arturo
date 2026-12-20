@@ -1,5 +1,5 @@
-import.version:3.0.0 {unitt}! 
-import {src/tournament}!
+import.version:4.0.0 {unitt}!
+import.force {src/tournament}!
 
 describe "Tournament" [
     it "just the header if no input" [

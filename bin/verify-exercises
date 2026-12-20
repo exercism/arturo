@@ -48,11 +48,6 @@ run_tests() {
     result=$?
     set -e
 
-    # unitt v3 bug workaround
-    if [[ $result -eq 0 && $test_output == "Uncaught error in tests"* ]]; then
-        result=1
-    fi
-
     if [[ $result -eq 0 ]]; then
         $verbose && echo "${test_output}" && echo
         echo "All tests passed!"

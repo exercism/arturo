@@ -1,5 +1,5 @@
-import.version:3.0.0 {unitt}! 
-import {src/pig-latin}!
+import.version:4.0.0 {unitt}!
+import.force {src/pig-latin}!
 
 describe "Pig Latin" [
     it "word beginning with a" [
