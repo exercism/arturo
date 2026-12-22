@@ -1,0 +1,41 @@
+define :stopwatch [
+    init: method [][
+        panic "Please implement the init method"
+    ]
+
+    start: method [][
+        panic "Please implement the start method"
+    ]
+
+    stop: method [][
+        panic "Please implement the stop method"
+    ]
+
+    lap: method [][
+        panic "Please implement the lap method"
+    ]
+
+    reset: method [][
+        panic "Please implement the reset method"
+    ]
+
+    advanceTime: method [][
+        panic "Please implement the advanceTime method"
+    ]
+
+    state: method [][
+        panic "Please implement the state method"
+    ]
+
+    currentLap: method [][
+        panic "Please implement the currentLap method"
+    ]
+
+    total: method [][
+        panic "Please implement the total method"
+    ]
+
+    previousLaps: method [][
+        panic "Please implement the previousLaps method"
+    ]
+]

@@ -606,6 +606,14 @@
         "difficulty": 5
       },
       {
+        "slug": "split-second-stopwatch",
+        "name": "Split-Second Stopwatch",
+        "uuid": "61cace3b-cc47-4e7b-9b77-dbf594288745",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
         "slug": "square-root",
         "name": "Square Root",
         "uuid": "2d8c1f6d-dd88-4282-bdd8-8a30463ac6d6",

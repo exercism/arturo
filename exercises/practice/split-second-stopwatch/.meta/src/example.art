@@ -1,0 +1,56 @@
+startRequiresNonRunningStopwatch: to :errorKind "cannot start an already running stopwatch"
+stopRequiresRunningStopwatch: to :errorKind "cannot stop a stopwatch that is not running"
+lapRequiresRunningStopwatch: to :errorKind "cannot lap a stopwatch that is not running"
+resetRequiresStoppedStopwatch: to :errorKind "cannot reset a stopwatch that is not stopped"
+
+define :stopwatch [
+    init: method [][
+        this\status: 'ready
+        this\lapTime: 0`s
+        this\totalTime: 0`s
+        this\lapTimes: []
+    ]
+
+    start: method [][
+        if this\status = 'running ->
+            throw startRequiresNonRunningStopwatch
+        this\status: 'running
+    ]
+
+    stop: method [][
+        if this\status <> 'running ->
+            throw stopRequiresRunningStopwatch
+        this\status: 'stopped
+    ]
+
+    lap: method [][
+        if this\status <> 'running ->
+            throw lapRequiresRunningStopwatch
+        this\lapTimes: this\lapTimes ++ @[this\lapTime]
+        this\lapTime: 0`s
+    ]
+
+    reset: method [][
+        if this\status <> 'stopped ->
+            throw resetRequiresStoppedStopwatch
+        this\status: 'ready
+        this\lapTime: 0`s
+        this\totalTime: 0`s
+        this\lapTimes: []
+    ]
+
+    advanceTime: method [duration :quantity][
+        if this\status = 'running [
+            this\lapTime: this\lapTime + duration
+            this\totalTime: this\totalTime + duration
+        ]
+    ]
+
+    state: method [][to :string this\status]
+
+    currentLap: method [][this\lapTime]
+
+    total: method [][this\totalTime]
+
+    previousLaps: method [][this\lapTimes ++ []]
+]
