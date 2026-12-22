@@ -1,0 +1,260 @@
+import.version:4.0.0 {unitt}!
+import {src/split-second-stopwatch}!
+
+expectedAlreadyRunning: to :errorKind "cannot start an already running stopwatch"
+expectedCannotStop: to :errorKind "cannot stop a stopwatch that is not running"
+expectedCannotLap: to :errorKind "cannot lap a stopwatch that is not running"
+expectedCannotReset: to :errorKind "cannot reset a stopwatch that is not stopped"
+
+sameDuration?: function [expected actual][
+    and? [quantity? actual] [equal? expected actual]
+]
+
+sameLapTimes?: function [expected actual][
+    if not? block? actual -> return false
+    and? [every? actual 'duration [quantity? duration]] [equal? expected actual]
+]
+
+matchesErrorKind?: function [expected result][
+    if not? error? result -> return false
+    and? [equal? expected result\kind] [equal? (to :string expected) result\message]
+]
+
+describe "Split-Second Stopwatch" [
+    it "new stopwatch starts in ready state" [
+        stopwatch: to :stopwatch []!
+        expects.be:'equal? @["ready" stopwatch\state]
+    ]
+
+    it.skip "new stopwatch's current lap has no elapsed time" [
+        stopwatch: to :stopwatch []!
+        expects.be:'sameDuration? @[0`s stopwatch\currentLap]
+    ]
+
+    it.skip "new stopwatch's total has no elapsed time" [
+        stopwatch: to :stopwatch []!
+        expects.be:'sameDuration? @[0`s stopwatch\total]
+    ]
+
+    it.skip "new stopwatch does not have previous laps" [
+        stopwatch: to :stopwatch []!
+        expects.be:'sameLapTimes? @[[] stopwatch\previousLaps]
+    ]
+
+    it.skip "start from ready state changes state to running" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        expects.be:'equal? @["running" stopwatch\state]
+    ]
+
+    it.skip "start does not change previous laps" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        expects.be:'sameLapTimes? @[[] stopwatch\previousLaps]
+    ]
+
+    it.skip "start initiates time tracking for current lap" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime 5`s
+        expects.be:'sameDuration? @[5`s stopwatch\currentLap]
+    ]
+
+    it.skip "start initiates time tracking for total" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime 23`s
+        expects.be:'sameDuration? @[23`s stopwatch\total]
+    ]
+
+    it.skip "start cannot be called from running state" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        expects.be:'matchesErrorKind? @[expectedAlreadyRunning try [stopwatch\start]]
+    ]
+
+    it.skip "stop from running state changes state to stopped" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\stop
+        expects.be:'equal? @["stopped" stopwatch\state]
+    ]
+
+    it.skip "stop pauses time tracking for current lap" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime 5`s
+        stopwatch\stop
+        stopwatch\advanceTime 8`s
+        expects.be:'sameDuration? @[5`s stopwatch\currentLap]
+    ]
+
+    it.skip "stop pauses time tracking for total" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime 13`s
+        stopwatch\stop
+        stopwatch\advanceTime 44`s
+        expects.be:'sameDuration? @[13`s stopwatch\total]
+    ]
+
+    it.skip "stop cannot be called from ready state" [
+        stopwatch: to :stopwatch []!
+        expects.be:'matchesErrorKind? @[expectedCannotStop try [stopwatch\stop]]
+    ]
+
+    it.skip "stop cannot be called from stopped state" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\stop
+        expects.be:'matchesErrorKind? @[expectedCannotStop try [stopwatch\stop]]
+    ]
+
+    it.skip "start from stopped state changes state to running" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\stop
+        stopwatch\start
+        expects.be:'equal? @["running" stopwatch\state]
+    ]
+
+    it.skip "start from stopped state resumes time tracking for current lap" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime (1`min + 20`s)
+        stopwatch\stop
+        stopwatch\advanceTime 20`s
+        stopwatch\start
+        stopwatch\advanceTime 8`s
+        expects.be:'sameDuration? @[(1`min + 28`s) stopwatch\currentLap]
+    ]
+
+    it.skip "start from stopped state resumes time tracking for total" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime 23`s
+        stopwatch\stop
+        stopwatch\advanceTime 44`s
+        stopwatch\start
+        stopwatch\advanceTime 9`s
+        expects.be:'sameDuration? @[32`s stopwatch\total]
+    ]
+
+    it.skip "lap adds current lap to previous laps" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime (1`min + 38`s)
+        stopwatch\lap
+        expects.be:'sameLapTimes? @[@[(1`min + 38`s)] stopwatch\previousLaps]
+        stopwatch\advanceTime 44`s
+        stopwatch\lap
+        expects.be:'sameLapTimes? @[@[(1`min + 38`s) 44`s] stopwatch\previousLaps]
+    ]
+
+    it.skip "lap resets current lap and resumes time tracking" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime (8`min + 22`s)
+        stopwatch\lap
+        expects.be:'sameDuration? @[0`s stopwatch\currentLap]
+        stopwatch\advanceTime 15`s
+        expects.be:'sameDuration? @[15`s stopwatch\currentLap]
+    ]
+
+    it.skip "lap continues time tracking for total" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime 22`s
+        stopwatch\lap
+        stopwatch\advanceTime 33`s
+        expects.be:'sameDuration? @[55`s stopwatch\total]
+    ]
+
+    it.skip "lap cannot be called from ready state" [
+        stopwatch: to :stopwatch []!
+        expects.be:'matchesErrorKind? @[expectedCannotLap try [stopwatch\lap]]
+    ]
+
+    it.skip "lap cannot be called from stopped state" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\stop
+        expects.be:'matchesErrorKind? @[expectedCannotLap try [stopwatch\lap]]
+    ]
+
+    it.skip "stop does not change previous laps" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime (11`min + 22`s)
+        stopwatch\lap
+        expects.be:'sameLapTimes? @[@[(11`min + 22`s)] stopwatch\previousLaps]
+        stopwatch\stop
+        expects.be:'sameLapTimes? @[@[(11`min + 22`s)] stopwatch\previousLaps]
+    ]
+
+    it.skip "reset from stopped state changes state to ready" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\stop
+        stopwatch\reset
+        expects.be:'equal? @["ready" stopwatch\state]
+    ]
+
+    it.skip "reset resets current lap" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime 10`s
+        stopwatch\stop
+        stopwatch\reset
+        expects.be:'sameDuration? @[0`s stopwatch\currentLap]
+    ]
+
+    it.skip "reset clears previous laps" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime 10`s
+        stopwatch\lap
+        stopwatch\advanceTime 20`s
+        stopwatch\lap
+        expects.be:'sameLapTimes? @[[10`s 20`s] stopwatch\previousLaps]
+        stopwatch\stop
+        stopwatch\reset
+        expects.be:'sameLapTimes? @[[] stopwatch\previousLaps]
+    ]
+
+    it.skip "reset cannot be called from ready state" [
+        stopwatch: to :stopwatch []!
+        expects.be:'matchesErrorKind? @[expectedCannotReset try [stopwatch\reset]]
+    ]
+
+    it.skip "reset cannot be called from running state" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        expects.be:'matchesErrorKind? @[expectedCannotReset try [stopwatch\reset]]
+    ]
+
+    it.skip "supports very long laps" [
+        stopwatch: to :stopwatch []!
+        stopwatch\start
+        stopwatch\advanceTime (1`h + 23`min + 45`s)
+        expects.be:'sameDuration? @[(1`h + 23`min + 45`s) stopwatch\currentLap]
+        stopwatch\lap
+        expects.be:'sameLapTimes? @[@[(1`h + 23`min + 45`s)] stopwatch\previousLaps]
+        stopwatch\advanceTime (4`h + 1`min + 40`s)
+        expects.be:'sameDuration? @[(4`h + 1`min + 40`s) stopwatch\currentLap]
+        expects.be:'sameDuration? @[(5`h + 25`min + 25`s) stopwatch\total]
+        stopwatch\lap
+        expects.be:'sameLapTimes? @[
+            @[(1`h + 23`min + 45`s) (4`h + 1`min + 40`s)]
+            stopwatch\previousLaps
+        ]
+        stopwatch\advanceTime (8`h + 43`min + 5`s)
+        expects.be:'sameDuration? @[(8`h + 43`min + 5`s) stopwatch\currentLap]
+        expects.be:'sameDuration? @[(14`h + 8`min + 30`s) stopwatch\total]
+        stopwatch\lap
+        expects.be:'sameLapTimes? @[
+            @[(1`h + 23`min + 45`s) (4`h + 1`min + 40`s) (8`h + 43`min + 5`s)]
+            stopwatch\previousLaps
+        ]
+    ]
+]
